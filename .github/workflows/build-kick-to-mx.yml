@@ -20,6 +20,10 @@ jobs:
           unzip -o KickToMX-OneClick-Build.zip -d project
           test -f project/KickToMX/app/build.gradle.kts
 
+      - name: Print Kotlin source for diagnosis
+        run: |
+          sed -n '1,240p' project/KickToMX/app/src/main/java/com/kicktomx/MainActivity.kt
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
